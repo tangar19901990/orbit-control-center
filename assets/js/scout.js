@@ -12,7 +12,7 @@
   const t=key=>dictionaries[lang][key]||key;
   const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=t(key)});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));$("language-switch").textContent=lang==="uk"?"RU":"UA";render();}
-  function persist(){try{localStorage.setItem(KEY,JSON.stringify(offers));return true}catch(e){$("form-message").textContent="Storage unavailable";return false}}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(offers));return true}catch(e){console.error("SCOUT storage write failed",e);return false}}
   function render(){
     const query=$("search").value.trim().toLocaleLowerCase();const status=$("status-filter").value;const sort=$("sort").value;
     let rows=offers.filter(o=>(status==="all"||o.status===status)&&(!query||(o.title+" "+(o.note||"")).toLocaleLowerCase().includes(query)));
@@ -33,7 +33,7 @@
     if(!title|| (rawPrice!==""&&(!Number.isFinite(price)||price<0)))return;
     if(url&&!/^https?:\/\//i.test(url)){$("form-message").textContent=t("invalidUrl");return;}
     offers.unshift({id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2),title,price,currency:$("offer-currency").value,url,note:$("offer-note").value.trim(),status:"interesting",createdAt:Date.now()});
-    persist();$("offer-form").reset();$("form-message").textContent=t("saved");render();
+    if(persist()){$("offer-form").reset();$("form-message").textContent=t("saved");}else{$("form-message").textContent=lang==="uk"?"Не вдалося зберегти дані в пам’яті браузера. Перевір налаштування Safari.":"Не удалось сохранить данные в памяти браузера. Проверь настройки Safari.";}render();
   });
   ["search","status-filter","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
   applyLanguage();
