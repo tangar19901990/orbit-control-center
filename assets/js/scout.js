@@ -5,7 +5,7 @@
     ru:{back:"← На главную",eyebrow:"МОДУЛЬ ПОИСКА И УЧЁТА",intro:"Сохраняй предложения, сравнивай цены и фиксируй собственные решения.",newOffer:"НОВОЕ ПРЕДЛОЖЕНИЕ",addOffer:"Добавить предложение",title:"Название *",titlePlaceholder:"Например, шина 385/65 R22.5",price:"Цена",currency:"Валюта",url:"Ссылка",note:"Примечание",notePlaceholder:"Состояние, город, продавец...",save:"Сохранить предложение",yourOffers:"ТВОИ НАХОДКИ",offers:"Предложения",allStatuses:"Все статусы",interesting:"Интересно",bought:"Куплено",rejected:"Отклонено",newest:"Сначала новые",priceAsc:"Цена: сначала дешёвые",priceDesc:"Цена: сначала дорогие",searchPlaceholder:"Поиск по названию или примечанию",empty:"Пока нет предложений. Добавь первое выше.",localOnly:"Данные хранятся только на этом устройстве.",saved:"Предложение сохранено.",invalidUrl:"Введи корректную ссылку, начинающуюся с https:// или http://.",delete:"Удалить",open:"Открыть объявление",status:"Статус",confirmDelete:"Удалить это предложение?",noPrice:"Цена не указана",date:"Добавлено"}
   };
   const $=id=>document.getElementById(id);
-  let lang=localStorage.getItem("orbit-language")==="ru"?"ru":"uk";
+  let lang="uk";\n  try{lang=localStorage.getItem("orbit-language")==="ru"?"ru":"uk"}catch(e){}
   let offers=[];
   try{const parsed=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(parsed))offers=parsed.filter(x=>x&&typeof x.title==="string"&&typeof x.id==="string");}catch(e){console.warn("SCOUT storage read failed",e);}
   const t=key=>dictionaries[lang][key]||key;
