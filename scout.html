@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="ORBIT SCOUT — локальний облік знайдених пропозицій">
+  <title>SCOUT — ORBIT</title>
+  <link rel="stylesheet" href="./assets/css/scout.css">
+</head>
+<body>
+  <main class="scout-shell">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">O</span><span>ORBIT</span></a>
+      <div class="top-actions"><span class="module-label">SCOUT V1</span><button id="language-switch" class="language-switch" type="button">RU</button></div>
+    </header>
+    <section class="intro">
+      <a class="back-link" href="./" data-i18n="back">← До головної</a>
+      <p class="eyebrow" data-i18n="eyebrow">МОДУЛЬ ПОШУКУ ТА ОБЛІКУ</p>
+      <h1>SCOUT<span>.</span></h1>
+      <p class="sub" data-i18n="intro">Зберігай пропозиції, порівнюй ціни та фіксуй власні рішення.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><div><p class="eyebrow" data-i18n="newOffer">НОВА ПРОПОЗИЦІЯ</p><h2 data-i18n="addOffer">Додати пропозицію</h2></div></div>
+      <form id="offer-form">
+        <label><span data-i18n="title">Назва *</span><input id="offer-title" maxlength="160" required data-i18n-placeholder="titlePlaceholder" placeholder="Наприклад, шина 385/65 R22.5"></label>
+        <div class="form-grid">
+          <label><span data-i18n="price">Ціна</span><input id="offer-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+          <label><span data-i18n="currency">Валюта</span><select id="offer-currency"><option value="UAH">UAH ₴</option><option value="USD">USD $</option><option value="EUR">EUR €</option></select></label>
+        </div>
+        <label><span data-i18n="url">Посилання</span><input id="offer-url" type="url" maxlength="1000" placeholder="https://..."></label>
+        <label><span data-i18n="note">Примітка</span><textarea id="offer-note" rows="2" maxlength="1000" data-i18n-placeholder="notePlaceholder" placeholder="Стан, місто, продавець..."></textarea></label>
+        <button class="primary" type="submit" data-i18n="save">Зберегти пропозицію</button>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="list-section">
+      <div class="list-heading"><div><p class="eyebrow" data-i18n="yourOffers">ТВОЇ ЗНАХІДКИ</p><h2 data-i18n="offers">Пропозиції <span id="offer-count" class="count">0</span></h2></div></div>
+      <div class="filters">
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Пошук за назвою або приміткою">
+        <select id="status-filter" aria-label="Status filter">
+          <option value="all" data-i18n="allStatuses">Усі статуси</option>
+          <option value="interesting" data-i18n="interesting">Цікаво</option>
+          <option value="bought" data-i18n="bought">Куплено</option>
+          <option value="rejected" data-i18n="rejected">Відхилено</option>
+        </select>
+        <select id="sort">
+          <option value="newest" data-i18n="newest">Спочатку нові</option>
+          <option value="priceAsc" data-i18n="priceAsc">Ціна: від дешевих</option>
+          <option value="priceDesc" data-i18n="priceDesc">Ціна: від дорогих</option>
+        </select>
+      </div>
+      <div id="offers-list" class="offers-list"></div>
+      <p id="empty-state" class="empty" data-i18n="empty">Поки немає пропозицій. Додай першу вище.</p>
+    </section>
+    <footer class="footer"><span>ORBIT · SCOUT V1</span><span data-i18n="localOnly">Дані зберігаються лише на цьому пристрої.</span></footer>
+  </main>
+  <script src="./assets/js/scout.js" defer></script>
+</body>
+</html>
