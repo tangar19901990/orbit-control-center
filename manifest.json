@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "ORBIT — Command Center",
+  "short_name": "ORBIT",
+  "description": "Персональний цифровий командний центр",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "./assets/icons/orbit.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
