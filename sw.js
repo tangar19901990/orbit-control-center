@@ -1,7 +1,10 @@
-const CACHE_NAME = "orbit-shell-v1";
+const CACHE_NAME = "orbit-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./scout.html",
+  "./assets/css/scout.css",
+  "./assets/js/scout.js",
   "./manifest.json",
   "./assets/css/style.css",
   "./assets/js/app.js",
