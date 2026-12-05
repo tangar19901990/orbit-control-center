@@ -64,3 +64,8 @@
 - No Firebase or Google Cloud resource was created, changed, or deployed by preparing this candidate.
 - No billing was enabled and no paid service was used.
 - The existing `firestore.rules` file remains unchanged.
+
+
+## Data contract
+
+The proposed frontend/Firestore field contract is documented separately in [FIRESTORE_DATA_CONTRACT.md](./FIRESTORE_DATA_CONTRACT.md). The current frontend has not yet implemented Firebase SDK, Auth, or Firestore operations, so no live client payload has been validated against the candidate rules.
