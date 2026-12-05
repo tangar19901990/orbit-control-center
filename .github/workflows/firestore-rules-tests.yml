@@ -8,13 +8,10 @@ on:
       - "firebase.emulator.candidate.json"
       - "tests/firestore/**"
       - ".github/workflows/firestore-rules-tests.yml"
+  # Required check must run for every PR targeting main. Do not use paths
+  # filtering here: a skipped workflow can leave the required check pending.
   pull_request:
     branches: [main, atlas/migration-v2]
-    paths:
-      - "firestore.rules.candidate"
-      - "firebase.emulator.candidate.json"
-      - "tests/firestore/**"
-      - ".github/workflows/firestore-rules-tests.yml"
   workflow_dispatch:
 
 permissions:
@@ -34,11 +31,14 @@ jobs:
       - name: Install test dependencies
         working-directory: tests/firestore
         run: npm install
-      - name: Audit test dependencies
+      - name: Report dependency audit
         working-directory: tests/firestore
         run: |
           npm audit --json > npm-audit.json || true
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("npm-audit.json","utf8")); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,url:x.url,range:x.range})}))},null,2))'
+      - name: Enforce dependency audit policy
+        working-directory: tests/firestore
+        run: npm audit --audit-level=high
       - name: Run rules tests against isolated demo project
         working-directory: tests/firestore
         run: npx firebase-tools emulators:exec --only firestore --project demo-atlas-cloud-tests --config ../../firebase.emulator.candidate.json "npm test"
