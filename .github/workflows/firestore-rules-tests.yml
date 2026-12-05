@@ -31,6 +31,7 @@ jobs:
       - name: Install test dependencies
         working-directory: tests/firestore
         run: npm install
+      # Temporary candidate-generation steps; remove after lockfile is committed.
       - name: Try non-breaking dependency security updates
         working-directory: tests/firestore
         run: npm audit fix
