@@ -18,7 +18,7 @@
   const toast = document.getElementById("toast");
   let toastTimer;
   function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
-  function openPage(page){
+  function openPage(page,updateHistory=true){
     const isDashboard=page==="dashboard";
     dashboardView.classList.toggle("active",isDashboard);
     placeholderView.classList.toggle("active",!isDashboard);
@@ -31,7 +31,7 @@
     document.getElementById("breadcrumb-current").textContent=labels[page]||"Головна";
     navButtons.forEach(button=>button.classList.toggle("active",button.dataset.page===page));
     sidebar.classList.remove("open");
-    history.replaceState(null,"","#"+page);
+    if(updateHistory&&location.hash!=="#"+page)history.pushState({page},"","#"+page);
     window.scrollTo({top:0,behavior:"smooth"});
   }
   navButtons.forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.page)));
@@ -57,6 +57,7 @@
   });
   document.getElementById("clear-drafts").addEventListener("click",()=>{try{localStorage.removeItem(draftsKey);}catch(_){}renderDrafts();notify("Локальні чернетки очищено.");});
   renderDrafts();
-  const initial=location.hash.slice(1);openPage(labels[initial]&&initial!=="dashboard"?initial:"dashboard");
+  const initial=location.hash.slice(1);openPage(labels[initial]?initial:"dashboard",false);
+  window.addEventListener("popstate",()=>{const page=location.hash.slice(1);openPage(labels[page]?page:"dashboard",false);});
   if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 })();
