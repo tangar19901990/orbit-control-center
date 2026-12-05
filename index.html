@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="ORBIT — персональний цифровий командний центр">
+  <meta name="description" content="ATLAS — персональний цифровий командний центр">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ORBIT — Command Center</title>
+  <title>ATLAS — Command Center</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icons/orbit.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./assets/icons/orbit.svg">
+  <link rel="icon" href="./assets/icons/atlas.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/atlas.svg">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="ORBIT — головна">
+      <a class="brand" href="./" aria-label="ATLAS — головна">
         <span class="brand-mark" aria-hidden="true">O</span>
-        <span>ORBIT</span>
+        <span>ATLAS</span>
       </a>
-      <div class="topbar-actions"><span class="system-state"><span class="state-dot"></span><span data-i18n="localShell">ЛОКАЛЬНА ОБОЛОНКА</span></span><button class="language-switch" id="language-switch" type="button" aria-label="Switch language">RU</button></div>
+      <div class="topbar-actions"><span class="system-state"><span class="state-dot"></span><span data-i18n="localShell">ПОЧАТКОВА ОБОЛОНКА</span></span><button class="language-switch" id="language-switch" type="button" aria-label="Switch language">RU</button></div>
     </header>
 
     <section class="welcome" aria-labelledby="page-title">
@@ -33,7 +33,7 @@
       <div class="panel-heading">
         <div>
           <p class="eyebrow" data-i18n="systemStatus">СТАН СИСТЕМИ</p>
-          <h2 id="status-title" data-i18n="orbitStatus">Стан ORBIT</h2>
+          <h2 id="status-title" data-i18n="orbitStatus">Стан ATLAS CLOUD</h2>
         </div>
         <span class="status-pill"><span class="state-dot"></span><span data-i18n="shellReady">Оболонка готова</span></span>
       </div>
@@ -48,25 +48,25 @@
         <h2 id="modules-title" data-i18n="modules">Робочі модулі</h2>
       </div>
       <article class="module-card active-card">
-        <div class="module-icon" aria-hidden="true">⌕</div>
+        <div class="module-icon" aria-hidden="true">⌘</div>
         <div>
-          <h3><a href="./scout.html" style="color:inherit;text-decoration:none">SCOUT ↗</a></h3>
-          <p data-i18n="scoutDescription">Пошук товарів та можливостей</p>
+          <h3>ORCHESTRATOR</h3>
+          <p data-i18n="orchestratorDescription">Керування задачами та AI-агентами</p>
         </div>
-        <span class="module-tag" data-i18n="inDevelopment">V1 · у розробці</span>
+        <span class="module-tag" data-i18n="planned">Планується</span>
       </article>
       <article class="module-card disabled-card">
         <div class="module-icon" aria-hidden="true">◇</div>
         <div>
-          <h3 data-i18n="otherModules">Інші модулі</h3>
-          <p data-i18n="laterDescription">Підключатимуться окремими етапами</p>
+          <h3 data-i18n="browserAgent">Browser Agent</h3>
+          <p data-i18n="browserDescription">Хмарний браузер для контрольованих дій</p>
         </div>
-        <span class="module-tag" data-i18n="later">Пізніше</span>
+        <span class="module-tag" data-i18n="planned">Планується</span>
       </article>
     </section>
 
     <footer class="footer">
-      <span>ORBIT · CONTROLLED MODE</span>
+      <span>ATLAS · CONTROLLED MODE</span>
       <span data-i18n="footerNote">Твої рішення — останнє слово.</span>
     </footer>
   </main>
