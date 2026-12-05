@@ -7,14 +7,16 @@
       heroLine2: "великих задач.",
       intro: "Єдина точка керування дослідженнями, ідеями та робочими процесами.",
       systemStatus: "СТАН СИСТЕМИ",
-      orbitStatus: "Стан ORBIT",
+      orbitStatus: "Стан ATLAS",
       shellReady: "Оболонка готова",
       status: "Інтерфейс завантажено. Дані та AI ще не підключені.",
       notConnected: "Це початкова оболонка. Хмарна пам’ять, база даних та AI ще не підключені.",
       workspace: "РОБОЧИЙ ПРОСТІР",
       modules: "Робочі модулі",
-      scoutDescription: "Пошук товарів та можливостей",
-      inDevelopment: "V1 · у розробці",
+      orchestratorDescription: "Керування задачами та AI-агентами",
+      browserAgent: "Browser Agent",
+      browserDescription: "Хмарний браузер для контрольованих дій",
+      planned: "Планується",
       otherModules: "Інші модулі",
       laterDescription: "Підключатимуться окремими етапами",
       later: "Пізніше",
@@ -28,14 +30,16 @@
       heroLine2: "больших задач.",
       intro: "Единая точка управления исследованиями, идеями и рабочими процессами.",
       systemStatus: "СОСТОЯНИЕ СИСТЕМЫ",
-      orbitStatus: "Состояние ORBIT",
+      orbitStatus: "Состояние ATLAS",
       shellReady: "Оболочка готова",
       status: "Интерфейс загружен. Данные и AI ещё не подключены.",
       notConnected: "Это начальная оболочка. Облачная память, база данных и AI ещё не подключены.",
       workspace: "РАБОЧЕЕ ПРОСТРАНСТВО",
       modules: "Рабочие модули",
-      scoutDescription: "Поиск товаров и возможностей",
-      inDevelopment: "V1 · в разработке",
+      orchestratorDescription: "Управление задачами и AI-агентами",
+      browserAgent: "Browser Agent",
+      browserDescription: "Облачный браузер для контролируемых действий",
+      planned: "Планируется",
       otherModules: "Другие модули",
       laterDescription: "Будут подключаться отдельными этапами",
       later: "Позже",
@@ -49,7 +53,7 @@
   let language = "uk";
 
   try {
-    const saved = localStorage.getItem("orbit-language");
+    const saved = localStorage.getItem("atlas-language");
     if (saved === "uk" || saved === "ru") language = saved;
   } catch (_) {}
 
@@ -71,7 +75,7 @@
   if (languageButton) {
     languageButton.addEventListener("click", () => {
       language = language === "uk" ? "ru" : "uk";
-      try { localStorage.setItem("orbit-language", language); } catch (_) {}
+      try { localStorage.setItem("atlas-language", language); } catch (_) {}
       applyLanguage();
     });
   }
@@ -81,7 +85,7 @@
   if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch((error) => {
-        console.warn("ORBIT offline support could not be registered:", error);
+        console.warn("ATLAS offline support could not be registered:", error);
       });
     });
   }
