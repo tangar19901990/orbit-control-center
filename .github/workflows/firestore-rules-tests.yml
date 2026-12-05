@@ -31,6 +31,16 @@ jobs:
       - name: Install test dependencies
         working-directory: tests/firestore
         run: npm install
+      - name: Try non-breaking dependency security updates
+        working-directory: tests/firestore
+        run: npm audit fix
+        continue-on-error: true
+      - name: Upload generated lockfile candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: firestore-lockfile-candidate
+          path: tests/firestore/package-lock.json
+          if-no-files-found: error
       - name: Report dependency audit
         working-directory: tests/firestore
         run: |
