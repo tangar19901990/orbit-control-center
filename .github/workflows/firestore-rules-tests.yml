@@ -1,0 +1,55 @@
+name: Firestore Rules Tests
+
+on:
+  push:
+    branches: [atlas/migration-v2]
+    paths:
+      - "firestore.rules.candidate"
+      - "firebase.emulator.candidate.json"
+      - "tests/firestore/**"
+      - ".github/workflows/firestore-rules-tests.yml"
+  # Required check must run for every PR targeting main. Do not use paths
+  # filtering here: a skipped workflow can leave the required check pending.
+  pull_request:
+    branches: [main, atlas/migration-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firestore-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+      - name: Install test dependencies
+        working-directory: tests/firestore
+        run: npm install
+      # Temporary candidate-generation steps; remove after lockfile is committed.
+      - name: Try non-breaking dependency security updates
+        working-directory: tests/firestore
+        run: npm audit fix
+        continue-on-error: true
+      - name: Upload generated lockfile candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: firestore-lockfile-candidate
+          path: tests/firestore/package-lock.json
+          if-no-files-found: error
+      - name: Report dependency audit
+        working-directory: tests/firestore
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("npm-audit.json","utf8")); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,url:x.url,range:x.range})}))},null,2))'
+      - name: Enforce dependency audit policy
+        working-directory: tests/firestore
+        run: npm audit --audit-level=high
+      - name: Run rules tests against isolated demo project
+        working-directory: tests/firestore
+        run: npx firebase-tools emulators:exec --only firestore --project demo-atlas-cloud-tests --config ../../firebase.emulator.candidate.json "npm test"
