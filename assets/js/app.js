@@ -1,92 +1,62 @@
 (() => {
-  const translations = {
-    uk: {
-      localShell: "ЛОКАЛЬНА ОБОЛОНКА",
-      eyebrow: "ПЕРСОНАЛЬНИЙ КОМАНДНИЙ ЦЕНТР",
-      heroLine1: "Твій простір для",
-      heroLine2: "великих задач.",
-      intro: "Єдина точка керування дослідженнями, ідеями та робочими процесами.",
-      systemStatus: "СТАН СИСТЕМИ",
-      systemStatusTitle: "Стан ATLAS",
-      shellReady: "Оболонка готова",
-      status: "Інтерфейс завантажено. Дані та AI ще не підключені.",
-      notConnected: "Це початкова оболонка. Хмарна пам’ять, база даних та AI ще не підключені.",
-      workspace: "РОБОЧИЙ ПРОСТІР",
-      modules: "Робочі модулі",
-      orchestratorDescription: "Керування задачами та AI-агентами",
-      browserAgent: "Browser Agent",
-      browserDescription: "Хмарний браузер для контрольованих дій",
-      planned: "Планується",
-      otherModules: "Інші модулі",
-      laterDescription: "Підключатимуться окремими етапами",
-      later: "Пізніше",
-      footerNote: "Твої рішення — останнє слово.",
-      switchLabel: "Переключить на русский"
-    },
-    ru: {
-      localShell: "ЛОКАЛЬНАЯ ОБОЛОЧКА",
-      eyebrow: "ПЕРСОНАЛЬНЫЙ КОМАНДНЫЙ ЦЕНТР",
-      heroLine1: "Твоё пространство для",
-      heroLine2: "больших задач.",
-      intro: "Единая точка управления исследованиями, идеями и рабочими процессами.",
-      systemStatus: "СОСТОЯНИЕ СИСТЕМЫ",
-      systemStatusTitle: "Состояние ATLAS",
-      shellReady: "Оболочка готова",
-      status: "Интерфейс загружен. Данные и AI ещё не подключены.",
-      notConnected: "Это начальная оболочка. Облачная память, база данных и AI ещё не подключены.",
-      workspace: "РАБОЧЕЕ ПРОСТРАНСТВО",
-      modules: "Рабочие модули",
-      orchestratorDescription: "Управление задачами и AI-агентами",
-      browserAgent: "Browser Agent",
-      browserDescription: "Облачный браузер для контролируемых действий",
-      planned: "Планируется",
-      otherModules: "Другие модули",
-      laterDescription: "Будут подключаться отдельными этапами",
-      later: "Позже",
-      footerNote: "Последнее слово всегда за тобой.",
-      switchLabel: "Переключить на украинский"
-    }
+  const modules = {
+    agents: {title:"AI-агенти",description:"Створення, налаштування та контроль спеціалізованих агентів.",features:["Профілі агентів та їхні ролі","Вибір AI-моделі й доступних інструментів","Дозволи, автономність і ліміти","Журнал запусків та результатів"]},
+    orchestrator: {title:"Оркестратор",description:"Центральний координатор, який розподілятиме завдання між агентами.",features:["Розбиття запиту на підзавдання","Побудова послідовностей виконання","Призначення агентів і моделей","Контроль результатів та помилок"]},
+    browser: {title:"Хмарний браузер",description:"Віддалений браузер для контрольованої роботи з вебсайтами.",features:["Запуск ізольованої браузерної сесії","Вкладки, навігація та читання сторінок","Кліки, введення тексту й прокручування","Скріншоти та журнал браузерних дій"]},
+    models: {title:"AI-моделі",description:"Єдина точка підключення та вибору AI-провайдерів.",features:["Підключення API-провайдерів","Ручний та автоматичний вибір моделі","Резервні моделі й обробка помилок","Ліміти, токени та контроль вартості"]},
+    memory: {title:"Пам’ять і база",description:"Зберігання контексту, налаштувань і робочих даних ATLAS.",features:["Профіль і довготривала пам’ять","Пошук та керування записами","Історія змін і походження даних","Резервне копіювання та відновлення"]},
+    tasks: {title:"Завдання та історія",description:"Єдина черга робіт і журнал виконання.",features:["Черга та пріоритети завдань","Стани виконання й прогрес","Результати, помилки та повторний запуск","Фільтри й пошук по історії"]},
+    security: {title:"Безпека та підтвердження",description:"Контроль дозволів, секретів і критичних операцій.",features:["Підтвердження небезпечних дій","Керування доступом агентів","Безпечне зберігання API-ключів","Аудит дій та аварійна зупинка"]},
+    analytics: {title:"Аналітика та витрати",description:"Прозорий облік використання моделей і хмарних ресурсів.",features:["Фактичні витрати за провайдерами","Використання токенів і лімітів","Історія ресурсного навантаження","Попередження про перевищення бюджету"]},
+    settings: {title:"Налаштування",description:"Керування профілем, виглядом і підключеннями ATLAS.",features:["Тема інтерфейсу та мова","Профіль і параметри робочого простору","Підключення сервісів","Експорт налаштувань і діагностика"]}
   };
-
-  const status = document.getElementById("app-status");
-  const languageButton = document.getElementById("language-switch");
-  let language = "uk";
-
-  try {
-    const saved = localStorage.getItem("atlas-language");
-    if (saved === "uk" || saved === "ru") language = saved;
-  } catch (_) {}
-
-  function applyLanguage() {
-    const dictionary = translations[language];
-    document.documentElement.lang = language;
-    document.querySelectorAll("[data-i18n]").forEach((element) => {
-      const key = element.dataset.i18n;
-      if (dictionary[key]) element.textContent = dictionary[key];
-    });
-    if (status) status.textContent = dictionary.status;
-    if (languageButton) {
-      languageButton.textContent = language === "uk" ? "RU" : "UA";
-      languageButton.setAttribute("aria-label", dictionary.switchLabel);
-      languageButton.setAttribute("title", dictionary.switchLabel);
+  const labels = {dashboard:"Головна",agents:"AI-агенти",orchestrator:"Оркестратор",browser:"Хмарний браузер",models:"AI-моделі",memory:"Пам’ять і база",tasks:"Завдання та історія",security:"Безпека",analytics:"Аналітика та витрати",settings:"Налаштування"};
+  const navButtons = [...document.querySelectorAll("[data-page]")];
+  const dashboardView = document.getElementById("page-dashboard");
+  const placeholderView = document.getElementById("page-placeholder");
+  const sidebar = document.getElementById("sidebar");
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
+  function openPage(page){
+    const isDashboard=page==="dashboard";
+    dashboardView.classList.toggle("active",isDashboard);
+    placeholderView.classList.toggle("active",!isDashboard);
+    if(!isDashboard){
+      const data=modules[page]||modules.settings;
+      document.getElementById("module-title").textContent=data.title;
+      document.getElementById("module-description").textContent=data.description;
+      document.getElementById("module-features").replaceChildren(...data.features.map(item=>{const li=document.createElement("li");li.textContent=item;return li;}));
     }
+    document.getElementById("breadcrumb-current").textContent=labels[page]||"Головна";
+    navButtons.forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+    sidebar.classList.remove("open");
+    history.replaceState(null,"","#"+page);
+    window.scrollTo({top:0,behavior:"smooth"});
   }
-
-  if (languageButton) {
-    languageButton.addEventListener("click", () => {
-      language = language === "uk" ? "ru" : "uk";
-      try { localStorage.setItem("atlas-language", language); } catch (_) {}
-      applyLanguage();
-    });
+  navButtons.forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.go)));
+  document.getElementById("menu-toggle").addEventListener("click",()=>sidebar.classList.toggle("open"));
+  document.addEventListener("click",event=>{if(sidebar.classList.contains("open")&&!sidebar.contains(event.target)&&!event.target.closest("#menu-toggle"))sidebar.classList.remove("open");});
+  const themeButton=document.getElementById("theme-toggle");
+  function setTheme(theme){document.documentElement.dataset.theme=theme;themeButton.textContent=theme==="dark"?"☼":"☾";try{localStorage.setItem("atlas-theme",theme);}catch(_){}}
+  let savedTheme="dark";try{savedTheme=localStorage.getItem("atlas-theme")||"dark";}catch(_){}setTheme(savedTheme==="light"?"light":"dark");
+  themeButton.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+  const draftsKey="atlas-local-drafts-v1";
+  function readDrafts(){try{return JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch(_){return[];}}
+  function renderDrafts(){
+    const drafts=readDrafts();const panel=document.getElementById("drafts-panel");const list=document.getElementById("draft-list");
+    panel.hidden=drafts.length===0;list.replaceChildren();
+    drafts.slice().reverse().forEach(draft=>{const li=document.createElement("li");li.textContent=draft.text;const small=document.createElement("small");small.textContent="Локальна чернетка · "+new Date(draft.createdAt).toLocaleString("uk-UA");li.appendChild(small);list.appendChild(li);});
   }
-
-  applyLanguage();
-
-  if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch((error) => {
-        console.warn("ATLAS offline support could not be registered:", error);
-      });
-    });
-  }
+  document.getElementById("draft-form").addEventListener("submit",event=>{
+    event.preventDefault();const input=document.getElementById("task-input");const text=input.value.trim();if(!text)return;
+    const drafts=readDrafts();drafts.push({text,createdAt:new Date().toISOString()});
+    try{localStorage.setItem(draftsKey,JSON.stringify(drafts.slice(-30)));input.value="";renderDrafts();notify("Чернетку збережено лише на цьому пристрої.");}
+    catch(_){notify("Не вдалося зберегти чернетку в локальному сховищі.");}
+  });
+  document.getElementById("clear-drafts").addEventListener("click",()=>{try{localStorage.removeItem(draftsKey);}catch(_){}renderDrafts();notify("Локальні чернетки очищено.");});
+  renderDrafts();
+  const initial=location.hash.slice(1);openPage(labels[initial]&&initial!=="dashboard"?initial:"dashboard");
+  if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 })();
