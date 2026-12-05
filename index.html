@@ -127,6 +127,22 @@
     <button class="mobile-nav-item" data-page="analytics"><span>▥</span>Аналітика</button>
     <button class="mobile-nav-item" data-page="settings"><span>⚙</span>Інше</button>
   </nav>
+
+  <button class="progress-launcher" id="progress-toggle" type="button" aria-expanded="false" aria-controls="progress-widget">
+    <span class="progress-launcher-icon">✓</span><span class="progress-launcher-copy"><strong>ПРОГРЕС ATLAS</strong><small id="progress-launcher-status">Поточний етап: трекер</small></span><span class="progress-launcher-percent" id="progress-launcher-percent">20%</span>
+  </button>
+  <aside class="progress-widget" id="progress-widget" aria-label="План і прогрес ATLAS" hidden>
+    <div class="progress-widget-head">
+      <div><p class="eyebrow">ATLAS CLOUD ROADMAP</p><h2>План робіт</h2><p class="progress-widget-subtitle">Єдиний список виконаного, поточного та запланованого</p></div>
+      <button class="icon-button" id="progress-close" type="button" aria-label="Закрити прогрес">×</button>
+    </div>
+    <div class="progress-total"><div class="progress-total-line"><strong id="progress-total-percent">20%</strong><span id="progress-total-count">2 з 10 етапів завершено</span></div><div class="progress-track"><span id="progress-track-fill" style="width:20%"></span></div></div>
+    <div class="progress-legend"><span><i class="legend-done"></i>Зроблено</span><span><i class="legend-active"></i>В роботі</span><span><i class="legend-next"></i>Попереду</span></div>
+    <div class="progress-list" id="progress-list"></div>
+    <div class="progress-footnote"><strong>Бюджетний запобіжник:</strong> $0 витрат. Платні ресурси та білінг — лише після окремого підтвердження.</div>
+    <div class="progress-updated">Статуси оновлюються після перевірки кожного етапу.</div>
+  </aside>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./assets/js/app.js" defer></script>
 </body>
