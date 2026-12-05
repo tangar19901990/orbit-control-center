@@ -2,14 +2,14 @@
   "id": "./",
   "name": "ATLAS CLOUD — Command Center",
   "short_name": "ATLAS CLOUD",
-  "description": "Персональний хмарний центр керування AI",
+  "description": "Персональний центр керування AI-агентами",
   "lang": "uk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1020",
-  "theme_color": "#111827",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
   "icons": [
     {
       "src": "./assets/icons/atlas.svg",
