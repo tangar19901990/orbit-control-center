@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Initial ATLAS mode: one private workspace per authenticated owner.
+    // workspaceId must equal the owner's Firebase Auth UID.
+    function ownsWorkspace(workspaceId) {
+      return signedIn() && request.auth.uid == workspaceId;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if ownsWorkspace(workspaceId);
+      allow create: if ownsWorkspace(workspaceId)
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'name', 'plan', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if ownsWorkspace(workspaceId)
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'name', 'plan', 'createdAt', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /tasks/{taskId} {
+        allow read: if ownsWorkspace(workspaceId);
+        // Until a trusted backend exists, the browser may save drafts only.
+        // It cannot mark tasks as running, completed, or executed.
+        allow create: if ownsWorkspace(workspaceId)
+          && request.resource.data.keys().hasOnly([
+            'title', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.status == 'draft'
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if ownsWorkspace(workspaceId)
+          && resource.data.status == 'draft'
+          && request.resource.data.status == 'draft'
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.keys().hasOnly([
+            'title', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 200;
+        allow delete: if ownsWorkspace(workspaceId)
+          && resource.data.status == 'draft';
+      }
+
+      match /memories/{memoryId} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow create, update: if ownsWorkspace(workspaceId)
+          && request.resource.data.keys().hasOnly([
+            'title', 'content', 'category', 'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.content is string
+          && request.resource.data.content.size() <= 10000;
+        allow delete: if ownsWorkspace(workspaceId);
+      }
+
+      // These records are reserved for trusted backend writes.
+      match /agents/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /models/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /providers/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /executions/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /approvals/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /auditEvents/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /usageDaily/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+      match /settings/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow write: if false;
+      }
+
+      // Deny any collection not explicitly listed above.
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Default deny for every other path.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
