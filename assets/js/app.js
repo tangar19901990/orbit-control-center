@@ -42,6 +42,52 @@
   function setTheme(theme){document.documentElement.dataset.theme=theme;themeButton.textContent=theme==="dark"?"☼":"☾";try{localStorage.setItem("atlas-theme",theme);}catch(_){}}
   let savedTheme="dark";try{savedTheme=localStorage.getItem("atlas-theme")||"dark";}catch(_){}setTheme(savedTheme==="light"?"light":"dark");
   themeButton.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+  const roadmap = [
+    {title:"Підготовка проєкту та резервування",status:"done",detail:"Окрема робоча гілка, резервна копія, аудит GCP. Основний проєкт збережено."},
+    {title:"Інтерфейс ATLAS CLOUD",status:"done",detail:"Графітово-жовта тема, модулі, адаптивність iPhone/ПК, локальні чернетки та навігація."},
+    {title:"Пульт прогресу ATLAS",status:"active",detail:"Додаємо на сайт єдиний список етапів, статуси та загальний відсоток."},
+    {title:"Firebase Authentication + Firestore",status:"next",detail:"Авторизація, база даних, структура колекцій і правила доступу. Перед створенням перевіряємо безкоштовні ліміти."},
+    {title:"Backend API на Cloud Run",status:"next",detail:"Підготувати FastAPI, конфігурацію, health-check та безпечний обмін із фронтендом."},
+    {title:"Оркестратор і AI-агенти",status:"next",detail:"Черга завдань, розподіл роботи, ролі агентів, контроль результатів і повторні спроби."},
+    {title:"Хмарний браузер",status:"next",detail:"Ізольовані браузерні сесії, Playwright/Chromium, навігація та контрольовані дії."},
+    {title:"AI Model Router",status:"next",detail:"Підключення провайдерів, перемикання моделей, резервні маршрути та ліміти."},
+    {title:"Пам’ять, безпека та підтвердження",status:"next",detail:"Пам’ять, Secret Manager, дозволи, підтвердження критичних дій та журнал аудиту."},
+    {title:"Аналітика, витрати й запуск",status:"next",detail:"Облік використання, бюджетні обмеження, інтеграційні тести, резервування та приймання."}
+  ];
+  function renderRoadmap(){
+    const done=roadmap.filter(item=>item.status==="done").length;
+    const percent=Math.round(done/roadmap.length*100);
+    const active=roadmap.find(item=>item.status==="active");
+    const countText=done+" з "+roadmap.length+" етапів завершено";
+    document.getElementById("progress-total-percent").textContent=percent+"%";
+    document.getElementById("progress-launcher-percent").textContent=percent+"%";
+    document.getElementById("progress-total-count").textContent=countText;
+    document.getElementById("progress-track-fill").style.width=percent+"%";
+    document.getElementById("progress-launcher-status").textContent=active?"В роботі: "+active.title:"Усі етапи завершено";
+    const list=document.getElementById("progress-list");
+    list.replaceChildren(...roadmap.map((item,index)=>{
+      const article=document.createElement("article");
+      article.className="progress-phase";
+      article.dataset.status=item.status;
+      const top=document.createElement("div");top.className="progress-phase-top";
+      const marker=document.createElement("span");marker.className="progress-phase-marker";marker.textContent=item.status==="done"?"✓":String(index+1);
+      const copy=document.createElement("div");copy.className="progress-phase-copy";
+      const title=document.createElement("strong");title.textContent=item.title;
+      const detail=document.createElement("small");detail.textContent=item.detail;
+      copy.append(title,detail);
+      const status=document.createElement("span");status.className="progress-status";status.textContent=item.status==="done"?"ЗРОБЛЕНО":item.status==="active"?"В РОБОТІ":"ПОПЕРЕДУ";
+      top.append(marker,copy,status);article.appendChild(top);return article;
+    }));
+  }
+  const progressToggle=document.getElementById("progress-toggle");
+  const progressWidget=document.getElementById("progress-widget");
+  function setProgressOpen(open){progressWidget.hidden=!open;progressToggle.setAttribute("aria-expanded",String(open));}
+  progressToggle.addEventListener("click",()=>setProgressOpen(progressWidget.hidden));
+  document.getElementById("progress-close").addEventListener("click",()=>setProgressOpen(false));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")setProgressOpen(false);});
+  renderRoadmap();
+
   const draftsKey="atlas-local-drafts-v1";
   function readDrafts(){try{return JSON.parse(localStorage.getItem(draftsKey)||"[]");}catch(_){return[];}}
   function renderDrafts(){
