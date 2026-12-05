@@ -1,14 +1,11 @@
-const CACHE_NAME = "orbit-shell-v3";
+const CACHE_NAME = "atlas-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./scout.html",
-  "./assets/css/scout.css",
-  "./assets/js/scout.js",
   "./manifest.json",
   "./assets/css/style.css",
   "./assets/js/app.js",
-  "./assets/icons/orbit.svg"
+  "./assets/icons/atlas.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +17,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key.startsWith("orbit-shell-") && key !== CACHE_NAME)
+      Promise.all(keys.filter((key) => key.startsWith("atlas-shell-") && key !== CACHE_NAME)
         .map((key) => caches.delete(key)))
     )
   );
