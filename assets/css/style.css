@@ -24,7 +24,10 @@ body {
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 800; letter-spacing: .18em; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--accent); border-radius: 11px; color: var(--accent); font-size: 19px; }
 .system-state, .eyebrow, .footer { font-size: 10px; letter-spacing: .16em; font-weight: 700; }
-.topbar-actions { display: flex; align-items: center; gap: 13px; }\n.system-state { color: var(--muted); display: flex; align-items: center; gap: 8px; }\n.language-switch { min-width: 42px; height: 34px; padding: 0 10px; border: 1px solid rgba(245,197,24,.5); border-radius: 10px; background: rgba(245,197,24,.08); color: var(--accent); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .08em; cursor: pointer; }\n.language-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.topbar-actions { display: flex; align-items: center; gap: 13px; }
+.system-state { color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.language-switch { min-width: 42px; height: 34px; padding: 0 10px; border: 1px solid rgba(245,197,24,.5); border-radius: 10px; background: rgba(245,197,24,.08); color: var(--accent); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .08em; cursor: pointer; }
+.language-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .state-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(86,214,160,.45); }
 .welcome { padding: 54px 0 36px; }
 .eyebrow { color: var(--accent); margin: 0 0 13px; }
