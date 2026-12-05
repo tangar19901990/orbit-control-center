@@ -34,6 +34,11 @@ jobs:
       - name: Install test dependencies
         working-directory: tests/firestore
         run: npm install
+      - name: Audit test dependencies
+        working-directory: tests/firestore
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("npm-audit.json","utf8")); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,url:x.url,range:x.range})}))},null,2))'
       - name: Run rules tests against isolated demo project
         working-directory: tests/firestore
         run: npx firebase-tools emulators:exec --only firestore --project demo-atlas-cloud-tests --config ../../firebase.emulator.candidate.json "npm test"
