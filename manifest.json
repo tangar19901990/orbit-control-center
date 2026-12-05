@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ORBIT — Command Center",
-  "short_name": "ORBIT",
-  "description": "Персональний цифровий командний центр",
+  "name": "ATLAS CLOUD — Command Center",
+  "short_name": "ATLAS CLOUD",
+  "description": "Персональний хмарний центр керування AI",
   "lang": "uk",
   "start_url": "./",
   "scope": "./",
@@ -12,7 +12,7 @@
   "theme_color": "#111827",
   "icons": [
     {
-      "src": "./assets/icons/orbit.svg",
+      "src": "./assets/icons/atlas.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
