@@ -1,71 +1,67 @@
 # ATLAS CLOUD — Personal AI Command Center
 
-ATLAS CLOUD is the continuation of the ORBIT project in this repository. The target is a controlled personal cloud system managed from iPhone or desktop through a responsive web app / PWA.
+ATLAS CLOUD is a personal cloud control center operated from iPhone or desktop through a responsive web app / PWA.
 
-> **Implementation status: migration and documentation alignment.** The repository contains an early ORBIT PWA shell and a local-only SCOUT prototype. Cloud API, Firebase Authentication, Firestore, Cloud Run workers, Model Router, and production AI agents are not yet confirmed as implemented. Do not present planned capabilities as working features.
+> **Current implementation status:** the repository contains only the initial frontend shell. Firebase Authentication, Firestore, Cloud Run API/workers, Model Router, cloud memory, and production AI agents are not yet implemented or verified. Planned capabilities must never be presented as working features.
 
 ## Start here
 
-1. Read **[ATLAS_MASTER_PLAN.md](./ATLAS_MASTER_PLAN.md)** — current approved target architecture, MVP scope, phases, acceptance gates, budget, and migration status.
-2. Read **[ORBIT_MASTER_SPEC.md](./ORBIT_MASTER_SPEC.md)** for historical owner rules and original requirements. Where its proposed Cloudflare Workers / D1 architecture conflicts with ATLAS v2.0, use ATLAS_MASTER_PLAN.md for future implementation decisions.
-3. Review the current branch and task evidence before changing anything.
+1. Read [ATLAS_MASTER_PLAN.md](./ATLAS_MASTER_PLAN.md) for the approved architecture, MVP scope, phases, acceptance criteria, and current status.
+2. Inspect the current branch and evidence before every change.
+3. Work in isolated branches and verify each change before continuing.
 
-## Approved target architecture
+## Target architecture
 
-- **Frontend:** responsive web app / PWA; reuse the existing ORBIT shell after review.
+- **Frontend:** responsive web app / PWA.
 - **Authentication:** Firebase Authentication.
 - **Backend/API:** Python + FastAPI on Google Cloud Run.
 - **Database:** Firestore.
-- **Workers:** short-lived Cloud Run worker / jobs.
+- **Workers:** short-lived Cloud Run jobs.
 - **Browser:** Playwright + Chromium, on-demand.
-- **AI:** Model Router; Gemini API is the initial candidate subject to quota, availability, privacy, and pricing checks.
+- **AI:** provider-neutral Model Router; select providers only after checking free quotas, limits, privacy, and pricing.
 - **Secrets:** Google Secret Manager.
-- **Source control:** GitHub; isolated branches and reviewed pull requests.
+- **Source control:** GitHub with protected review workflow.
 
-Cloudflare Workers and D1 are not the target architecture for ATLAS CLOUD v2.0. Do not create duplicate infrastructure.
+This is the target design, not a statement that these services are already deployed. Do not create duplicate infrastructure.
 
 ## Budget and safety
 
-- Monthly hard cap: **$20**; target working range: **$8–15**.
-- No paid resources or paid AI calls without explicit owner approval.
-- Paid calls must be blocked by an application-level cost ledger and hard cap; billing alerts alone are not a hard cap.
+- **Initial budget: $0/month.**
+- No billing account, paid cloud resource, paid AI API call, subscription, or purchase may be enabled without separate explicit owner approval.
+- Prefer free tiers and local/mock adapters while the project is being built.
+- If a paid option becomes necessary, first show its exact price, free limits, risks, and a $0 alternative.
 - Never commit API keys, passwords, access tokens, private keys, or personal data.
-- Require explicit approval for purchases, payments, external messages, publishing, deletion, access changes, and production deployment.
+- Purchases, payments, external messages, publishing, deletion, access changes, and production deployment require explicit approval.
 - Do not merge into `main` without the owner's explicit approval.
-
-## Existing ORBIT work
-
-The `dev/pwa-shell` branch contains an early PWA shell (`index.html`, `scout.html`, CSS/JS assets, manifest, service worker, and backups). SCOUT currently stores offers in browser localStorage only; it is not cloud-synchronized and is not connected to Firestore.
-
-The `main` branch is preserved. ATLAS migration work is performed in `atlas/migration-v2`, based on `dev/pwa-shell`. Do not delete ORBIT history or backups.
 
 ## Development rules
 
 1. Inspect before acting.
-2. Make small, reviewable changes in a separate branch.
+2. Preserve useful working code; remove unrelated modules and legacy branding.
 3. Back up before risky changes.
-4. Test and document every completed feature.
-5. Distinguish planned, implemented, tested, not verified, and failed work.
-6. Report changed files, tests, commit/PR, risks, costs, blockers, and one next step.
-7. Keep instructions short and usable from iPhone.
+4. Make small, reviewable commits.
+5. Test and document every completed feature.
+6. Distinguish planned, implemented, tested, not verified, and failed work.
+7. Report changed files, tests, commit/PR, risks, costs, blockers, and one next step.
+8. Keep instructions short and usable from iPhone.
 
 ## Current status
 
 | Area | Status |
 |---|---|
-| ORBIT repository and history | Existing |
-| PWA shell | Prototype on `dev/pwa-shell`; requires review |
-| SCOUT | Local-only prototype; no cloud sync |
-| ATLAS v2.0 master plan | Added on `atlas/migration-v2` |
-| Firebase Auth / Firestore | Not implemented / not verified |
-| Cloud Run API and workers | Not implemented / not verified |
-| Model Router and AI agents | Not implemented / not verified |
-| Browser Agent | Not implemented / not verified |
+| ATLAS project documentation | Present |
+| Responsive frontend shell | Reusable starting point; requires ATLAS adaptation and testing |
+| Firebase Authentication | Not implemented / not verified |
+| Firestore | Not created |
+| Cloud Run API and workers | Not implemented |
+| Model Router and AI agents | Not implemented |
+| Cloud browser | Not implemented |
+| Cloud memory and task history | Not implemented |
 | Backup / restore for cloud data | Not implemented |
 
 ## License
 
 No open-source license has been selected. Do not assume the project is licensed for reuse or redistribution.
 
-**Owner:** `tangar19901990`  
+**Owner:** `tangar19901990`
 **Repository:** https://github.com/tangar19901990/orbit-control-center
