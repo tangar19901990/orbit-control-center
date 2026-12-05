@@ -47,7 +47,7 @@
     {title:"Підготовка проєкту та резервування",status:"done",detail:"Окрема робоча гілка, резервна копія, аудит GCP. Основний проєкт збережено."},
     {title:"Інтерфейс ATLAS CLOUD",status:"done",detail:"Графітово-жовта тема, модулі, адаптивність iPhone/ПК, локальні чернетки та навігація."},
     {title:"Пульт прогресу ATLAS",status:"done",detail:"Віджет додано на сайт, адаптовано для мобільного та ПК, збірка й публікація пройшли успішно."},
-    {title:"Firebase Authentication + Firestore",status:"active",detail:"Spark і квоти перевірено. Підготовлено firebase.json, .firebaserc, firestore.rules, індекси та інструкцію. Наступне: підтвердження незворотного додавання Firebase до наявного GCP-проєкту."},
+    {title:"Firebase Authentication + Firestore",status:"active",detail:"Підготовлено окремий firestore.rules.candidate та матрицю тестів. Чинний firestore.rules не змінено. Далі: звірка схеми фронтенда й перевірка правил у Firebase Emulator; додавання Firebase до GCP ще не виконувалося."},
     {title:"Backend API на Cloud Run",status:"next",detail:"Підготувати FastAPI, конфігурацію, health-check та безпечний обмін із фронтендом."},
     {title:"Оркестратор і AI-агенти",status:"next",detail:"Черга завдань, розподіл роботи, ролі агентів, контроль результатів і повторні спроби."},
     {title:"Хмарний браузер",status:"next",detail:"Ізольовані браузерні сесії, Playwright/Chromium, навігація та контрольовані дії."},
