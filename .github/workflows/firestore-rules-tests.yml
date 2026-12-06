@@ -4,15 +4,15 @@ on:
   push:
     branches: [atlas/migration-v2]
     paths:
-      - "firestore.rules.candidate"
-      - "firebase.emulator.candidate.json"
+      - "firestore.rules"
+      - "firebase.json"
       - "tests/firestore/**"
       - ".github/workflows/firestore-rules-tests.yml"
   pull_request:
     branches: [main, atlas/migration-v2]
     paths:
-      - "firestore.rules.candidate"
-      - "firebase.emulator.candidate.json"
+      - "firestore.rules"
+      - "firebase.json"
       - "tests/firestore/**"
       - ".github/workflows/firestore-rules-tests.yml"
   workflow_dispatch:
@@ -41,4 +41,4 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("npm-audit.json","utf8")); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,url:x.url,range:x.range})}))},null,2))'
       - name: Run rules tests against isolated demo project
         working-directory: tests/firestore
-        run: npx firebase-tools emulators:exec --only firestore --project demo-atlas-cloud-tests --config ../../firebase.emulator.candidate.json "npm test"
+        run: npx firebase-tools emulators:exec --only firestore --project demo-atlas-cloud-tests --config ../../firebase.json "npm test"

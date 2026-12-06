@@ -10,7 +10,7 @@ import { doc, setDoc, getDoc, updateDoc, deleteDoc, Timestamp } from "firebase/f
 import { before, after, beforeEach, test } from "node:test";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const rules = fs.readFileSync(path.resolve(here, "../../firestore.rules.candidate"), "utf8");
+const rules = fs.readFileSync(path.resolve(here, "../../firestore.rules"), "utf8");
 const projectId = "demo-atlas-cloud-tests";
 let env;
 

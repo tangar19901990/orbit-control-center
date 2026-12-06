@@ -6,81 +6,142 @@ service cloud.firestore {
     }
 
     // Initial ATLAS mode: one private workspace per authenticated owner.
-    // workspaceId must equal the owner's Firebase Auth UID.
     function ownsWorkspace(workspaceId) {
       return signedIn() && request.auth.uid == workspaceId;
     }
 
+    function optionalNullableString(data, field, maxLength) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is string && data[field].size() <= maxLength);
+    }
+
+    function validUserProfile(data) {
+      return data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && optionalNullableString(data, 'email', 320)
+        && optionalNullableString(data, 'displayName', 100)
+        && optionalNullableString(data, 'photoURL', 2048)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validWorkspace(data) {
+      return data.keys().hasOnly([
+          'ownerUid', 'name', 'plan', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerUid is string
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validTask(data) {
+      return data.keys().hasOnly([
+          'title', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && optionalNullableString(data, 'description', 5000)
+        && data.status == 'draft'
+        && data.createdBy is string
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validMemory(data) {
+      return data.keys().hasOnly([
+          'title', 'content', 'category', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && data.content is string
+        && data.content.size() > 0
+        && data.content.size() <= 10000
+        && optionalNullableString(data, 'category', 80)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     match /users/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
+
       allow create: if signedIn()
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly([
-          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'
-        ])
+        && validUserProfile(request.resource.data)
         && request.resource.data.uid == request.auth.uid;
+
       allow update: if signedIn()
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly([
-          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'
-        ])
+        && validUserProfile(request.resource.data)
         && request.resource.data.uid == resource.data.uid
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+
       allow delete: if false;
     }
 
     match /workspaces/{workspaceId} {
       allow read: if ownsWorkspace(workspaceId);
+
+      // The client cannot set a plan. A trusted backend may add it later.
       allow create: if ownsWorkspace(workspaceId)
-        && request.resource.data.keys().hasOnly([
-          'ownerUid', 'name', 'plan', 'createdAt', 'updatedAt'
-        ])
+        && validWorkspace(request.resource.data)
+        && !('plan' in request.resource.data)
         && request.resource.data.ownerUid == request.auth.uid;
+
       allow update: if ownsWorkspace(workspaceId)
+        && validWorkspace(request.resource.data)
         && resource.data.ownerUid == request.auth.uid
         && request.resource.data.ownerUid == resource.data.ownerUid
-        && request.resource.data.keys().hasOnly([
-          'ownerUid', 'name', 'plan', 'createdAt', 'updatedAt'
-        ]);
+        && request.resource.data.createdAt == resource.data.createdAt
+        // Preserve a backend-managed plan without allowing the client to change it.
+        && (
+          (!('plan' in resource.data) && !('plan' in request.resource.data))
+          || (
+            ('plan' in resource.data)
+            && ('plan' in request.resource.data)
+            && request.resource.data.plan == resource.data.plan
+          )
+        );
+
       allow delete: if false;
 
       match /tasks/{taskId} {
         allow read: if ownsWorkspace(workspaceId);
-        // Until a trusted backend exists, the browser may save drafts only.
-        // It cannot mark tasks as running, completed, or executed.
+
+        // Browser clients may create and edit drafts only.
         allow create: if ownsWorkspace(workspaceId)
-          && request.resource.data.keys().hasOnly([
-            'title', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
-          ])
-          && request.resource.data.title is string
-          && request.resource.data.title.size() > 0
-          && request.resource.data.title.size() <= 200
-          && request.resource.data.status == 'draft'
+          && validTask(request.resource.data)
           && request.resource.data.createdBy == request.auth.uid;
+
         allow update: if ownsWorkspace(workspaceId)
           && resource.data.status == 'draft'
-          && request.resource.data.status == 'draft'
+          && validTask(request.resource.data)
           && request.resource.data.createdBy == resource.data.createdBy
-          && request.resource.data.keys().hasOnly([
-            'title', 'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
-          ])
-          && request.resource.data.title is string
-          && request.resource.data.title.size() > 0
-          && request.resource.data.title.size() <= 200;
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.createdAt == resource.data.createdAt;
+
         allow delete: if ownsWorkspace(workspaceId)
           && resource.data.status == 'draft';
       }
 
       match /memories/{memoryId} {
         allow read: if ownsWorkspace(workspaceId);
-        allow create, update: if ownsWorkspace(workspaceId)
-          && request.resource.data.keys().hasOnly([
-            'title', 'content', 'category', 'createdAt', 'updatedAt'
-          ])
-          && request.resource.data.title is string
-          && request.resource.data.title.size() <= 200
-          && request.resource.data.content is string
-          && request.resource.data.content.size() <= 10000;
+
+        allow create: if ownsWorkspace(workspaceId)
+          && validMemory(request.resource.data);
+
+        allow update: if ownsWorkspace(workspaceId)
+          && validMemory(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+
         allow delete: if ownsWorkspace(workspaceId);
       }
 
@@ -118,7 +179,7 @@ service cloud.firestore {
         allow write: if false;
       }
 
-      // Deny any collection not explicitly listed above.
+      // Deny every nested path not explicitly listed above.
       match /{document=**} {
         allow read, write: if false;
       }
