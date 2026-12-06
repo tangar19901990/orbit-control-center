@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="ATLAS CLOUD — персональний центр керування AI-агентами">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ATLAS CLOUD — Command Center</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/atlas.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/atlas.svg">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="ATLAS CLOUD — головна">
+        <span class="brand-mark">A</span>
+        <span class="brand-copy"><strong>ATLAS CLOUD</strong><small>COMMAND CENTER</small></span>
+      </a>
+      <div class="sidebar-label">РОБОЧИЙ ПРОСТІР</div>
+      <nav class="primary-nav" aria-label="Головна навігація">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span><span>Головна</span></button>
+        <button class="nav-item" data-page="agents"><span class="nav-icon">◉</span><span>AI-агенти</span></button>
+        <button class="nav-item" data-page="orchestrator"><span class="nav-icon">⌘</span><span>Оркестратор</span></button>
+        <button class="nav-item" data-page="browser"><span class="nav-icon">◎</span><span>Хмарний браузер</span></button>
+        <button class="nav-item" data-page="models"><span class="nav-icon">◇</span><span>AI-моделі</span></button>
+        <button class="nav-item" data-page="memory"><span class="nav-icon">▤</span><span>Пам’ять і база</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">☷</span><span>Завдання та історія</span></button>
+        <button class="nav-item" data-page="security"><span class="nav-icon">⬡</span><span>Безпека</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><span>Аналітика та витрати</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Налаштування</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-indicator"></span>
+          <div><strong>Локальний режим</strong><small>Хмару ще не підключено</small></div>
+        </div>
+        <div class="profile-row">
+          <span class="profile-avatar">A</span>
+          <span><strong>Власник ATLAS</strong><small>Особистий простір</small></span>
+        </div>
+        <div class="sidebar-version">ATLAS CLOUD · UI FOUNDATION</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu icon-button" id="menu-toggle" aria-label="Відкрити меню">☰</button>
+          <div class="breadcrumb"><span>ATLAS CLOUD</span><b>/</b><strong id="breadcrumb-current">Головна</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="system-chip"><i></i> Інтерфейс активний</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Перемкнути тему" title="Світла / темна тема">☼</button>
+          <span class="language-chip">🇺🇦 UA</span>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <section class="page-view active" id="page-dashboard" data-view="dashboard">
+          <div class="hero-row">
+            <div>
+              <p class="eyebrow">PERSONAL AI OPERATIONS</p>
+              <h1>Command <span>Center</span></h1>
+              <p class="page-subtitle">Єдиний центр керування твоїми AI-інструментами та робочими процесами.</p>
+            </div>
+            <div class="hero-orb" aria-hidden="true"><div class="orb-core">A</div><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span></div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-top"><span>AI-АГЕНТИ</span><span class="metric-icon yellow">◉</span></div><strong>—</strong><small>Ще не підключені</small></article>
+            <article class="metric-card"><div class="metric-top"><span>АКТИВНІ ЗАВДАННЯ</span><span class="metric-icon blue">☷</span></div><strong>—</strong><small>Дані ще не надходять</small></article>
+            <article class="metric-card"><div class="metric-top"><span>ВИТРАТИ</span><span class="metric-icon gold">▤</span></div><strong>—</strong><small>Облік ще не підключено</small></article>
+            <article class="metric-card"><div class="metric-top"><span>СТАН СИСТЕМИ</span><span class="metric-icon green">⬡</span></div><strong class="metric-word">Не перевірено</strong><small>Очікується підключення сервісів</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel quick-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ШВИДКА ДІЯ</p><h2>Нове завдання</h2></div><span class="heading-mark">✦</span></div>
+              <p class="panel-description">Опиши, що потрібно зробити. Поки що можна зберегти лише локальну чернетку — AI-виконання ще не підключене.</p>
+              <form id="draft-form" class="task-form">
+                <label class="visually-hidden" for="task-input">Опис завдання</label>
+                <textarea id="task-input" rows="2" maxlength="1000" placeholder="Наприклад: проаналізуй пропозиції шин 385/65 R22.5..." required></textarea>
+                <div class="task-form-bottom"><span class="local-note">ЛОКАЛЬНА ЧЕРНЕТКА · НЕ ВИКОНУЄТЬСЯ AI</span><button class="primary-button" type="submit"><span>＋</span> Зберегти чернетку</button></div>
+              </form>
+            </section>
+            <section class="panel activity-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ЖУРНАЛ</p><h2>Остання активність</h2></div><span class="panel-tag">Очікує даних</span></div>
+              <div class="empty-state"><span class="empty-icon">◷</span><div><strong>Подій поки немає</strong><p>Тут з’являтимуться запуски агентів, результати та системні повідомлення.</p></div></div>
+            </section>
+          </div>
+
+          <section class="panel agents-panel">
+            <div class="panel-heading"><div><p class="eyebrow">КЕРУВАННЯ</p><h2>Модулі ATLAS</h2></div><button class="text-button" data-go="agents">Усі агенти <span>→</span></button></div>
+            <div class="agent-grid">
+              <article class="agent-card"><span class="agent-symbol green">✳</span><div class="agent-info"><h3>AI Manager</h3><p>Координація завдань</p><span class="status-label neutral">Не підключено</span></div><span class="card-arrow">↗</span></article>
+              <article class="agent-card"><span class="agent-symbol yellow">◎</span><div class="agent-info"><h3>Browser Agent</h3><p>Робота з вебсторінками</p><span class="status-label neutral">Не підключено</span></div><span class="card-arrow">↗</span></article>
+              <article class="agent-card"><span class="agent-symbol purple">⌘</span><div class="agent-info"><h3>Development Agent</h3><p>Розробка та код</p><span class="status-label neutral">Не підключено</span></div><span class="card-arrow">↗</span></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-placeholder" data-view="placeholder">
+          <div class="module-hero"><p class="eyebrow">ATLAS CLOUD MODULE</p><h1 id="module-title">Модуль</h1><p class="page-subtitle" id="module-description"></p></div>
+          <section class="panel module-status-panel">
+            <div class="module-status-icon">⌁</div>
+            <div><span class="status-label neutral">ЩЕ НЕ РЕАЛІЗОВАНО</span><h2 id="module-status-title">Модуль очікує підключення</h2><p id="module-status-description">Цей розділ уже передбачений архітектурою інтерфейсу. Його функціональність буде додана окремим етапом.</p></div>
+          </section>
+          <section class="panel"><p class="eyebrow">НАСТУПНІ МОЖЛИВОСТІ</p><h2 id="module-features-title">Що з’явиться в цьому розділі</h2><ul class="feature-list" id="module-features"></ul></section>
+        </section>
+
+        <section class="panel drafts-panel" id="drafts-panel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">LOCAL STORAGE</p><h2>Локальні чернетки</h2></div><button class="text-button" id="clear-drafts">Очистити</button></div>
+          <ul id="draft-list" class="draft-list"></ul>
+        </section>
+      </section>
+      <footer class="main-footer"><span>ATLAS CLOUD <b>·</b> CONTROLLED MODE</span><span>Твої дані та рішення — під твоїм контролем.</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Мобільна навігація">
+    <button class="mobile-nav-item active" data-page="dashboard"><span>▦</span>Головна</button>
+    <button class="mobile-nav-item" data-page="agents"><span>◉</span>Агенти</button>
+    <button class="mobile-nav-item" data-page="tasks"><span>☷</span>Завдання</button>
+    <button class="mobile-nav-item" data-page="analytics"><span>▥</span>Аналітика</button>
+    <button class="mobile-nav-item" data-page="settings"><span>⚙</span>Інше</button>
+  </nav>
+
+  <button class="progress-launcher" id="progress-toggle" type="button" aria-expanded="false" aria-controls="progress-widget">
+    <span class="progress-launcher-icon">✓</span><span class="progress-launcher-copy"><strong>ПРОГРЕС ATLAS</strong><small id="progress-launcher-status">Поточний етап: трекер</small></span><span class="progress-launcher-percent" id="progress-launcher-percent">20%</span>
+  </button>
+  <aside class="progress-widget" id="progress-widget" aria-label="План і прогрес ATLAS" hidden>
+    <div class="progress-widget-head">
+      <div><p class="eyebrow">ATLAS CLOUD ROADMAP</p><h2>План робіт</h2><p class="progress-widget-subtitle">Єдиний список виконаного, поточного та запланованого</p></div>
+      <button class="icon-button" id="progress-close" type="button" aria-label="Закрити прогрес">×</button>
+    </div>
+    <div class="progress-total"><div class="progress-total-line"><strong id="progress-total-percent">20%</strong><span id="progress-total-count">2 з 10 етапів завершено</span></div><div class="progress-track"><span id="progress-track-fill" style="width:20%"></span></div></div>
+    <div class="progress-legend"><span><i class="legend-done"></i>Зроблено</span><span><i class="legend-active"></i>В роботі</span><span><i class="legend-next"></i>Попереду</span></div>
+    <div class="progress-list" id="progress-list"></div>
+    <div class="progress-footnote"><strong>Бюджетний запобіжник:</strong> $0 витрат. Платні ресурси та білінг — лише після окремого підтвердження.</div>
+    <div class="progress-updated">Статуси оновлюються після перевірки кожного етапу.</div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>

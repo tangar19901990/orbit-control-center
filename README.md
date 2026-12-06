@@ -1,84 +1,67 @@
-# ORBIT — Personal AI Command Center
+# ATLAS CLOUD — Personal AI Command Center
 
-ORBIT is a planned, controlled, cross-platform personal AI command center. The goal is one shared workspace accessible from iPhone, Android, desktop PC, and laptop.
+ATLAS CLOUD is a personal cloud control center operated from iPhone or desktop through a responsive web app / PWA.
 
-> **Status: early documentation stage.** The repository contains project documentation. The application, backend, database, synchronization, and AI integrations are not implemented yet. Planned capabilities must not be presented as working features.
+> **Current implementation status:** the repository contains only the initial frontend shell. Firebase Authentication, Firestore, Cloud Run API/workers, Model Router, cloud memory, and production AI agents are not yet implemented or verified. Planned capabilities must never be presented as working features.
 
 ## Start here
 
-Read the **[ORBIT Master Specification](./ORBIT_MASTER_SPEC.md)** before proposing or making changes. It defines the owner's rules, requirements, architecture direction, development sequence, and current status.
+1. Read [ATLAS_MASTER_PLAN.md](./ATLAS_MASTER_PLAN.md) for the approved architecture, MVP scope, phases, acceptance criteria, and current status.
+2. Inspect the current branch and evidence before every change.
+3. Work in isolated branches and verify each change before continuing.
 
-## Non-negotiable project rules
+## Target architecture
 
-1. **Owner approval first.** Do not change code, data, settings, external services, or publish anything without clear authorization for that specific action.
-2. **Inspect before acting.** Check the current repository, branches, files, and relevant history before proposing changes.
-3. **Protect working functionality.** Prefer small, isolated changes. No full rewrites without approval.
-4. **Use reviewable changes.** Work on a separate branch and use pull requests. Do not merge into `main` without the owner's explicit approval.
-5. **Keep secrets out of Git.** Never commit API keys, passwords, access tokens, private keys, personal data, or production credentials.
-6. **Free-first.** Prefer free options initially. Explain limits, pricing, and alternatives before introducing paid services.
-7. **Evidence over claims.** Clearly distinguish planned, implemented, tested, unverified, and failed work.
+- **Frontend:** responsive web app / PWA.
+- **Authentication:** Firebase Authentication.
+- **Backend/API:** Python + FastAPI on Google Cloud Run.
+- **Database:** Firestore.
+- **Workers:** short-lived Cloud Run jobs.
+- **Browser:** Playwright + Chromium, on-demand.
+- **AI:** provider-neutral Model Router; select providers only after checking free quotas, limits, privacy, and pricing.
+- **Secrets:** Google Secret Manager.
+- **Source control:** GitHub with protected review workflow.
 
-A public repository does not grant contributors permission to make changes or merge code without the owner's approval.
+This is the target design, not a statement that these services are already deployed. Do not create duplicate infrastructure.
 
-## Cross-platform requirement
+## Budget and safety
 
-ORBIT must become one responsive web application / PWA that supports:
-- iPhone and Android browsers;
-- desktop and laptop browsers;
-- a shared account, task history, and settings;
-- cross-device synchronization;
-- cloud operation that does not depend on the user's home PC being switched on.
+- **Initial budget: $0/month.**
+- No billing account, paid cloud resource, paid AI API call, subscription, or purchase may be enabled without separate explicit owner approval.
+- Prefer free tiers and local/mock adapters while the project is being built.
+- If a paid option becomes necessary, first show its exact price, free limits, risks, and a $0 alternative.
+- Never commit API keys, passwords, access tokens, private keys, or personal data.
+- Purchases, payments, external messages, publishing, deletion, access changes, and production deployment require explicit approval.
+- Do not merge into `main` without the owner's explicit approval.
 
-Cross-device access and synchronization are core requirements.
+## Development rules
 
-## Proposed architecture direction
+1. Inspect before acting.
+2. Preserve useful working code; remove unrelated modules and legacy branding.
+3. Back up before risky changes.
+4. Make small, reviewable commits.
+5. Test and document every completed feature.
+6. Distinguish planned, implemented, tested, not verified, and failed work.
+7. Report changed files, tests, commit/PR, risks, costs, blockers, and one next step.
+8. Keep instructions short and usable from iPhone.
 
-- **Frontend:** responsive web application / PWA.
-- **Backend:** Cloudflare Workers — proposed, not yet validated.
-- **Database:** Cloudflare D1 — proposed, not yet validated.
-- **Source control:** GitHub.
-- **AI:** replaceable model/provider integration, after evaluating free options, limits, and costs.
-
-This is a proposal, not an implemented architecture. Re-check current pricing, limits, security, and technical fit before selecting services. Do not add duplicate services without a clear reason and owner approval.
-
-## Planned capabilities
-
-These are goals, not available features yet:
-- **COMMAND** — receive tasks and coordinate workflows.
-- **SCOUT** — research websites, sources, prices, and suppliers.
-- **ANALYST** — analyze files, compare information, and calculate results.
-- **BUILDER** — prepare code, documents, and data files.
-- **AUDITOR** — verify evidence, results, and errors.
-- **MEMORY** — retain approved task history, decisions, and context.
-
-Initially, these may be modes within one application rather than separate autonomous agents.
-
-## How contributors should start
-
-1. Read [ORBIT_MASTER_SPEC.md](./ORBIT_MASTER_SPEC.md) in full.
-2. Inspect the current repository and open issues.
-3. Propose the change, affected files, risks, and possible costs.
-4. Wait for the owner's approval before making changes.
-5. Use a separate branch and submit a pull request for review.
-
-## Development status
+## Current status
 
 | Area | Status |
 |---|---|
-| Master specification | Documented |
-| Public GitHub repository | Created |
-| README | Documented |
-| Responsive application / PWA | Not implemented |
-| Backend and database | Not implemented |
-| Cross-device synchronization | Not implemented |
-| AI integration | Not implemented |
-| Agent modules | Planned |
+| ATLAS project documentation | Present |
+| Responsive frontend shell | Reusable starting point; requires ATLAS adaptation and testing |
+| Firebase Authentication | Not implemented / not verified |
+| Firestore | Not created |
+| Cloud Run API and workers | Not implemented |
+| Model Router and AI agents | Not implemented |
+| Cloud browser | Not implemented |
+| Cloud memory and task history | Not implemented |
+| Backup / restore for cloud data | Not implemented |
 
 ## License
 
-No open-source license has been selected. Do not assume the project is licensed for reuse, redistribution, or modification. The owner must choose and add a license before granting those permissions.
+No open-source license has been selected. Do not assume the project is licensed for reuse or redistribution.
 
----
-
-**Project owner:** `tangar19901990`  
-**Repository:** [orbit-control-center](https://github.com/tangar19901990/orbit-control-center)
+**Owner:** `tangar19901990`
+**Repository:** https://github.com/tangar19901990/orbit-control-center
